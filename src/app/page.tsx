@@ -16,7 +16,19 @@ const rarityColors: Record<string,string> = { Common:"#06d6a0", Rare:"#48cae4", 
 
 export default function Home() {
   return (
-    <div style={{ background:"#fff" }}>
+    <div style={{ background:"#fff", position:"relative" }}>
+      {/* Fixed product image — always visible */}
+      <div style={{
+        position:"fixed", bottom:0, right:0, zIndex:40,
+        width:"clamp(200px, 25vw, 380px)",
+        height:"auto",
+        pointerEvents:"none",
+        opacity:0.92,
+        filter:"drop-shadow(0 -10px 40px rgba(0,0,0,0.15))",
+      }}>
+        <img src="/splashi-product.png" alt="Splashi Surprise Water" style={{ width:"100%", height:"auto", display:"block" }} />
+      </div>
+
       {/* NAV */}
       <nav style={{ position:"fixed", top:0, left:0, right:0, zIndex:50, background:"rgba(255,255,255,0.92)", backdropFilter:"blur(12px)", borderBottom:"1px solid rgba(0,0,0,0.05)" }}>
         <div style={{ maxWidth:1200, margin:"0 auto", padding:"0 24px", display:"flex", alignItems:"center", justifyContent:"space-between", height:60 }}>
