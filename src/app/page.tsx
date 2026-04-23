@@ -38,9 +38,9 @@ export default function Home() {
 
   return (
     <div style={{ background:"#fff", position:"relative" }}>
-      {/* Fixed product image */}
-      <div style={{ position:"fixed", bottom:0, right:0, zIndex:40, width:"clamp(180px, 22vw, 340px)", pointerEvents:"none", opacity:0.9, filter:"drop-shadow(0 -10px 40px rgba(0,0,0,0.15))" }}>
-        <img src="/splashi-product.png" alt="Splashi Surprise Water" style={{ width:"100%", height:"auto", display:"block" }} />
+      {/* Background image — visible behind all content */}
+      <div style={{ position:"fixed", inset:0, zIndex:0, pointerEvents:"none" }}>
+        <img src="/splashi-bg.png" alt="" style={{ width:"100%", height:"100%", objectFit:"cover", opacity:0.06 }} />
       </div>
 
       {/* NAV */}
@@ -84,6 +84,8 @@ export default function Home() {
           {["☁️","🌈","☁️","⭐","☁️"].map((e,i) =>
             <span key={i} className="animate-floatSlow" style={{ position:"absolute", fontSize:[36,28,44,22,32][i], opacity:0.3, top:`${[5,15,8,25,12][i]}%`, left:`${[10,75,45,88,30][i]}%`, animationDelay:`${i*1.2}s` }}>{e}</span>
           )}
+          {/* Product image in hero — right side */}
+          <img src="/splashi-bg.png" alt="Splashi" className="animate-float" style={{ position:"absolute", right:"-2%", bottom:"-5%", width:"clamp(250px, 30vw, 420px)", opacity:0.35, filter:"drop-shadow(0 10px 30px rgba(0,0,0,0.1))" }} />
         </div>
         <div style={{ maxWidth:700, margin:"0 auto", textAlign:"center", position:"relative", zIndex:1 }}>
           <div className="animate-fadeInUp" style={{ display:"inline-flex", alignItems:"center", gap:8, background:"#ffbe0b", borderRadius:999, padding:"8px 20px", fontSize:14, fontWeight:800, color:"#023e8a", marginBottom:28, boxShadow:"0 4px 15px rgba(255,190,11,0.3)" }}>
@@ -114,8 +116,9 @@ export default function Home() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section style={{ padding:"80px 24px", background:"white" }}>
-        <div style={{ maxWidth:1000, margin:"0 auto" }}>
+      <section style={{ padding:"80px 24px", background:"white", position:"relative", overflow:"hidden" }}>
+        <img src="/splashi-bg.png" alt="" style={{ position:"absolute", left:"-8%", top:"50%", transform:"translateY(-50%) rotate(-10deg)", width:"clamp(180px, 20vw, 300px)", opacity:0.08, pointerEvents:"none" }} />
+        <div style={{ maxWidth:1000, margin:"0 auto", position:"relative", zIndex:1 }}>
           <h2 style={{ fontSize:36, fontWeight:900, color:"#023e8a", textAlign:"center", marginBottom:8 }}>{t("how.title")}</h2>
           <p style={{ textAlign:"center", color:"#64748b", fontSize:17, marginBottom:48 }}>{t("how.sub")}</p>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:20 }}>
@@ -185,8 +188,9 @@ export default function Home() {
       </section>
 
       {/* PARENTS */}
-      <section id="parents" style={{ padding:"80px 24px", background:"white" }}>
-        <div style={{ maxWidth:900, margin:"0 auto" }}>
+      <section id="parents" style={{ padding:"80px 24px", background:"white", position:"relative", overflow:"hidden" }}>
+        <img src="/splashi-bg.png" alt="" style={{ position:"absolute", right:"-5%", bottom:"-10%", width:"clamp(200px, 22vw, 340px)", opacity:0.07, pointerEvents:"none", transform:"rotate(8deg)" }} />
+        <div style={{ maxWidth:900, margin:"0 auto", position:"relative", zIndex:1 }}>
           <h2 style={{ fontSize:36, fontWeight:900, color:"#023e8a", textAlign:"center", marginBottom:8 }}>{t("par.title")}</h2>
           <p style={{ textAlign:"center", color:"#64748b", fontSize:17, marginBottom:48 }}>{t("par.sub")}</p>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:16 }}>
@@ -257,8 +261,9 @@ export default function Home() {
       </section>
 
       {/* INVESTORS */}
-      <section id="investors" style={{ padding:"80px 24px", background:"white" }}>
-        <div style={{ maxWidth:900, margin:"0 auto" }}>
+      <section id="investors" style={{ padding:"80px 24px", background:"white", position:"relative", overflow:"hidden" }}>
+        <img src="/splashi-bg.png" alt="" style={{ position:"absolute", left:"-6%", top:"10%", width:"clamp(160px, 18vw, 280px)", opacity:0.06, pointerEvents:"none", transform:"rotate(-5deg)" }} />
+        <div style={{ maxWidth:900, margin:"0 auto", position:"relative", zIndex:1 }}>
           <h2 style={{ fontSize:36, fontWeight:900, color:"#023e8a", textAlign:"center", marginBottom:48 }}>{t("inv.title")}</h2>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:16 }}>
             {[{icon:Globe,k:"1"},{icon:Star,k:"2"},{icon:Sparkles,k:"3"}].map(c => (
